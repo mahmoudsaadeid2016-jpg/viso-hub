@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1727">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>VISO HUB</title>
+<style>
+
+:root{--bg:#091321;--panel:#101f32;--panel2:#14263d;--line:#263b53;--text:#f4f8fc;--muted:#a8b8ca;--cyan:#37b9e9;--blue:#1677c8;--green:#44d19a;--amber:#f5b544;--red:#ff7373;--radius:18px;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#173452 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700}button:hover{filter:brightness(1.08)}button.secondary{background:#1b3048;border:1px solid var(--line)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button.danger{background:#612b38}input,select,textarea{width:100%;background:#0a1726;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}label{font-size:12px;color:var(--muted);display:block;margin:0 0 5px}small,.muted{color:var(--muted)}.app{max-width:1440px;margin:auto;padding-block:20px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:linear-gradient(120deg,#14263d,#0f2033);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 34px #0003}.brand{display:flex;align-items:center;gap:14px}.logo{width:52px;height:52px;border:1px solid #3b7ca0;border-radius:15px;display:grid;place-items:center;color:var(--cyan);font-size:25px;font-weight:900;letter-spacing:-2px;background:#0b1a2b}.brand h1{margin:0;font-size:23px;letter-spacing:1px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.statusline{display:flex;align-items:center;gap:8px;margin:14px 4px 18px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}.sidebar,.panel{background:#0e1b2b;border:1px solid var(--line);border-radius:var(--radius)}.sidebar{padding:12px;height:max-content;position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}.navbtn{display:flex;width:100%;align-items:center;gap:10px;background:transparent;color:var(--muted);text-align:right;margin:4px 0;padding:12px;border:1px solid transparent}.navbtn.active{background:#172b41;border-color:#2c506c;color:#fff}.navbtn span{font-size:18px;width:25px;text-align:center;color:var(--cyan)}.side-note{border-top:1px solid var(--line);margin-top:14px;padding:14px 8px 4px;font-size:12px;color:var(--muted)}main{min-width:0}.view{display:none}.view.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:3px 0 18px}.pagehead h2{margin:0;font-size:25px}.pagehead p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.stat,.card{background:linear-gradient(145deg,#12243a,#0e1b2b);border:1px solid var(--line);border-radius:16px;padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:26px;font-weight:800;margin-top:8px}.stat .sub{font-size:11px;color:var(--muted);margin-top:3px}.accent{color:var(--cyan)}.two{grid-template-columns:1.15fr .85fr}.section-title{font-size:15px;font-weight:800;margin:0 0 12px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.pill{font-size:11px;padding:4px 9px;border-radius:99px;background:#18364a;color:#8fe0ff;white-space:nowrap}.pill.warn{background:#4a3719;color:#ffd17a}.pill.ok{background:#123c31;color:#7ee6b8}.pill.red{background:#482431;color:#ff9ca5}.progress{height:8px;background:#26374a;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th{background:#16283d;color:#c7d7e6;font-weight:700}tr:last-child td{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.mini{padding:6px 9px;font-size:11px;border-radius:9px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid .full{grid-column:1/-1}.formactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #38516b;border-radius:14px}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.checkrow input{width:auto;margin-top:5px}.checkrow .txt{flex:1}.checkrow strong{display:block;font-size:13px}.checkrow small{display:block}.timeline{display:grid;gap:10px}.phase{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px;background:#112238;border:1px solid var(--line);border-radius:13px}.phase-num{width:34px;height:34px;display:grid;place-items:center;background:#183d56;color:var(--cyan);border-radius:10px;font-weight:900}.phase h4{margin:0 0 3px}.phase p{margin:0;font-size:12px;color:var(--muted)}.attachments{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.attachment{width:150px;background:#0b1726;border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}.attachment img{width:100%;height:105px;object-fit:cover;border-radius:8px;background:#17283a}.attachment .filename{font-size:11px;overflow-wrap:anywhere;margin:6px 0}.attachment button{width:100%}.notice{border:1px solid #3a5975;background:#10253a;padding:12px 14px;border-radius:13px;font-size:12px;color:#c8d9e8}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:20px;overflow:auto}.modal.open{display:grid;place-items:center}.modalbox{width:min(760px,100%);max-height:90vh;overflow:auto;background:#0d1b2c;border:1px solid #35516b;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h3{margin:0}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:max(20px,env(safe-area-inset-left,0px));background:#173b36;border:1px solid #2b7b67;color:#d4fff0;padding:12px 16px;border-radius:12px;z-index:50;display:none}.toast.show{display:block}.foot{color:#70869d;font-size:11px;text-align:center;margin:18px}.whatsapp{background:#147a52}.camera-note{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.navbtn{white-space:nowrap;width:auto;min-width:max-content}.side-note{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions button{flex:1}}
+@media(max-width:560px){.app{padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:21px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.pagehead{align-items:flex-start;flex-direction:column}.brand h1{font-size:20px}.phase{grid-template-columns:34px minmax(0,1fr)}.phase>.pill{grid-column:2;justify-self:start}}
+body.ro .eo{display:none!important}body.ro .checkrow input[type=checkbox]{pointer-events:none;opacity:.6}.ropill{display:none}body.ro .ropill{display:inline-block}a.btn{display:inline-block;border-radius:12px;padding:10px 14px;color:#fff;font-weight:700;text-decoration:none;text-align:center}a.btn:hover{filter:brightness(1.08)}.dot.off{background:var(--amber)}.dot.err{background:var(--red)}button:focus-visible,a.btn:focus-visible,.navbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.attachment,.card,.stat,.phase>div{min-width:0}
+</style><style>[hidden]{display:none!important}img{max-width:100%}.gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}.gcard{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;text-align:center}.gcard h2{margin:0}.gcard p{color:var(--muted);font-size:13px;margin:0}.gcard label{text-align:right}.gerr{color:var(--red);font-size:13px;min-height:1em}.gcard details{text-align:right;color:var(--muted);font-size:13px}.gcard summary{cursor:pointer}.codein{direction:ltr;text-align:center;letter-spacing:3px;font-size:18px}</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden><div class="gcard">
+ <img src="icon-192.png" alt="" width="64" height="64" style="border-radius:14px;margin:0 auto">
+ <h2>VISO HUB</h2>
+ <div id="gWait"><p>بيفتح…</p></div>
+ <div id="gJoin" hidden style="display:flex;flex-direction:column;gap:12px">
+  <p>أول مرة على الجهاز ده؟ اكتب اسمك والكود اللي وصلك. ده بيحصل مرة واحدة، وبعدها بيفتح على طول.</p>
+  <label>اسمك<input id="jName" autocomplete="name" placeholder="مثلاً: أحمد - شريك"></label>
+  <label>الكود<input id="jCode" class="codein" autocomplete="off"></label>
+  <button id="jGo">دخول</button>
+  <div class="gerr" id="jErr"></div>
+  <details><summary>أول تشغيل؟ اعمل الأكواد (لصاحب المشروع بس)</summary>
+   <p style="margin:6px 0">كود المسؤول للي هيعدّل، وكود العرض للشركا. كل واحد 8 حروف أو أرقام على الأقل، واحفظهم.</p>
+   <label>كود المسؤول<input id="jAdmin" class="codein" autocomplete="off"></label>
+   <label>كود العرض (للشركا)<input id="jViewer" class="codein" autocomplete="off"></label>
+   <button class="secondary" id="jCreate" style="margin-top:8px;width:100%">إنشاء الأكواد</button>
+  </details>
+ </div>
+</div></div>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">V</div><div><h1>VISO <span style="color:var(--cyan)">HUB</span></h1><p>SMART HEMOGRAM · PRODUCTION & DEVELOPMENT</p></div></div>
+ <div class="top-actions">
+  <button class="secondary" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+  <button class="secondary eo" onclick="document.getElementById('importFile').click()">استيراد نسخة</button>
+  
+  <input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)">
+ </div>
+</header>
+<div class="statusline"><span class="dot off" id="syncDot"></span><span class="pill ropill">عرض فقط</span><span id="lastSaved">جاري الاتصال بالبيانات…</span><span style="margin-inline-start:auto">v0.2</span></div>
+<div class="layout">
+<aside class="sidebar">
+ <button class="navbtn active" data-view="dashboard"><span>⌂</span>لوحة التحكم</button>
+ <button class="navbtn" data-view="costs"><span>▦</span>القطع والتكاليف</button>
+ <button class="navbtn" data-view="development"><span>⚙</span>التطوير والتحسينات</button>
+ <button class="navbtn" data-view="schedule"><span>◷</span>الخطة الزمنية</button>
+ <button class="navbtn" data-view="invoices"><span>▧</span>الفواتير والمرفقات</button>
+ <button class="navbtn" data-view="reports"><span>↗</span>التقارير والمشاركة</button>
+ <div class="side-note">VISO™<br>STANDARDIZE · DIGITIZE · ANALYZE<br><br>التغييرات بتتحفظ تلقائيًا وبتوصل لكل الفريق.</div>
+</aside>
+<main>
+<section id="view-dashboard" class="view active">
+ <div class="pagehead"><div><h2>لوحة المشروع</h2><p>نظرة تنفيذية على إنتاج أول 10 وحدات ومهام التطوير.</p></div><button class="eo" onclick="openCostModal()">＋ إضافة تكلفة</button></div>
+ <div class="grid stats">
+  <div class="stat"><div class="label">عدد الوحدات المستهدف</div><div class="value">10 <span class="accent" style="font-size:14px">Units</span></div><div class="sub">Semi-Automated</div></div>
+  <div class="stat"><div class="label">إجمالي التكاليف المسجلة</div><div class="value" id="statCost">0 ج.م</div><div class="sub">يتحدث حسب البيانات المدخلة</div></div>
+  <div class="stat"><div class="label">مهام التطوير المكتملة</div><div class="value" id="statTasks">0%</div><div class="sub" id="taskSub">0 من 0 مهام</div></div>
+  <div class="stat"><div class="label">الفواتير والمرفقات</div><div class="value" id="statInvoices">0</div><div class="sub">مرفقات محفوظة مع المشروع</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="row between"><h3 class="section-title">توزيع التكاليف المسجلة</h3><span class="pill">EGP</span></div><div id="costBreakdown"></div><div class="notice" style="margin-top:14px">الأرقام هنا تمثل ما أدخلته فقط، وليست ميزانية نهائية. التكاليف غير المعروفة لا تُحسب صفرًا في الدراسة النهائية.</div></div>
+  <div class="card"><div class="row between"><h3 class="section-title">أقرب المهام المفتوحة</h3><button class="mini secondary" onclick="navigate('development')">عرض الكل</button></div><div id="nextTasks"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row between"><h3 class="section-title">مسار الإنتاج المقترح</h3><span class="pill warn">المدد غير مؤكدة</span></div><div class="timeline" id="dashboardTimeline"></div></div>
+</section>
+
+<section id="view-costs" class="view">
+ <div class="pagehead"><div><h2>القطع والتكاليف</h2><p>سجل سعر القطعة، الكمية، المورد، الفاتورة، وحالة السعر.</p></div><button class="eo" onclick="openCostModal()">＋ إضافة بند</button></div>
+ <div class="grid stats">
+  <div class="stat"><div class="label">بنود مسجلة</div><div class="value" id="costCount">0</div></div>
+  <div class="stat"><div class="label">تكلفة الكمية المدخلة</div><div class="value" id="costTotal">0 ج.م</div></div>
+  <div class="stat"><div class="label">أسعار مؤكدة</div><div class="value" id="confirmedCount">0</div></div>
+  <div class="stat"><div class="label">تحتاج تسعير</div><div class="value" id="pendingCount">0</div></div>
+ </div>
+ <div class="panel" style="padding:14px"><div class="tablewrap"><table><thead><tr><th>البند</th><th>الفئة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>الحالة</th><th>مرفق</th><th>إجراءات</th></tr></thead><tbody id="costTable"></tbody></table></div><div id="costEmpty" class="empty">لسه مفيش بنود. ابدأ بإضافة القطع اللي أسعارها عندك.</div></div>
+</section>
+
+<section id="view-development" class="view">
+ <div class="pagehead"><div><h2>التطوير والتحسينات</h2><p>كل مكوّن له مهمة واضحة ومسؤول ومعيار قبول.</p></div><button class="eo" onclick="openTaskModal()">＋ إضافة مهمة</button></div>
+ <div class="notice" style="margin-bottom:14px">الأولويات المقترحة تشمل: ثبات الـ live detection، قياسات RBC والمعايرة، أداء تصنيف WBC، مراجعة الـ 100 خلية، حذف Field، ودقة مؤشرات الصفائح. عدّلها حسب قرار الفريق.</div>
+ <div class="card"><div class="row between"><h3 class="section-title">قائمة التطوير</h3><span class="pill" id="devProgressPill">0% مكتمل</span></div><div class="progress"><i id="devProgress"></i></div><div id="taskList"></div></div>
+</section>
+
+<section id="view-schedule" class="view">
+ <div class="pagehead"><div><h2>الخطة الزمنية</h2><p>تسلسل المراحل جاهز؛ أدخل المدد الواقعية بعد تأكيدها مع أصحاب المهام والموردين.</p></div><button class="eo" onclick="openPhaseModal()">＋ إضافة مرحلة</button></div>
+ <div class="notice" style="margin-bottom:14px">لا توجد مدة إجمالية مفترضة في هذا الإصدار. الجدول يعتمد على مدد المهام، مواعيد التوريد، والمهام التي يمكن تنفيذها بالتوازي.</div>
+ <div class="card"><div id="phaseList" class="timeline"></div></div>
+</section>
+
+<section id="view-invoices" class="view">
+ <div class="pagehead"><div><h2>الفواتير والمرفقات</h2><p>ارفق صورة الفاتورة من الكاميرا أو اختر صورة/ملفًا من الجهاز.</p></div><button class="eo" onclick="openInvoiceModal()">＋ إضافة فاتورة</button></div>
+ <div class="grid two">
+  <div class="card"><h3 class="section-title">إضافة فاتورة بالكاميرا</h3><p class="muted" style="font-size:13px">من الهاتف اضغط على اختيار صورة؛ غالبًا سيظهر خيار التصوير بالكاميرا. احفظ الصورة مع اسم المورد والبند والتاريخ.</p><button class="eo" onclick="openInvoiceModal()">فتح نموذج الفاتورة</button><div class="camera-note">ملاحظة: اختيار الكاميرا يعتمد على المتصفح والجهاز.</div></div>
+  <div class="card"><h3 class="section-title">حفظ الفواتير</h3><p class="muted" style="font-size:13px">صورة الفاتورة بتتصغّر وتتحفظ مع بيانات المشروع، وبتظهر على كل أجهزتك. ملفات PDF بيتحفظ اسمها وبياناتها بس.</p><div class="pill ok">حفظ تلقائي</div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div id="invoiceList" class="attachments"></div><div id="invoiceEmpty" class="empty">لا توجد فواتير مرفقة حتى الآن.</div></div>
+</section>
+
+<section id="view-reports" class="view">
+ <div class="pagehead"><div><h2>التقارير والمشاركة</h2><p>أنشئ ملخصًا ماليًا أو بيانًا مختصرًا وأرسله عبر واتساب.</p></div></div>
+ <div class="grid two">
+  <div class="card"><h3 class="section-title">بيان واتساب</h3><div class="formgrid">
+   <div><label>اسم المستلم (اختياري)</label><input id="waName" placeholder="مثال: الشريك"></div>
+   <div><label>رقم واتساب (اختياري)</label><input id="waPhone" placeholder="20xxxxxxxxxx" inputmode="tel"></div>
+   <div class="full"><label>نوع البيان</label><select id="waType"><option value="summary">ملخص المشروع</option><option value="costs">بيان التكاليف المسجلة</option><option value="tasks">بيان مهام التطوير</option></select></div>
+  </div><div class="formactions"><a class="btn whatsapp" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">فتح واتساب بالبيان</a><button class="secondary" onclick="copyReport()">نسخ البيان</button></div><p class="muted" style="font-size:11px">بيفتح واتساب والنص جاهز، وإنت اللي بتضغط إرسال. لو مافتحش، انسخ البيان والصقه.</p></div>
+  <div class="card"><h3 class="section-title">تصدير ملفات</h3><p class="muted" style="font-size:13px">نزّل التكاليف كملف CSV يفتح في Excel، أو نسخة احتياطية كاملة.</p><div class="formactions"><button class="secondary" onclick="exportCostsCSV()">تصدير التكاليف CSV</button><button class="secondary" onclick="exportBackup()">نسخة احتياطية JSON</button></div><hr style="border-color:var(--line);margin:18px 0"><h3 class="section-title">معلومات النسخة</h3><p class="muted" style="font-size:12px">VISO HUB v0.2: إدارة إنتاج وتطوير 10 وحدات. بيشتغل من غير نت، وبيزامن مع الفريق أول ما النت يرجع.</p></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 class="section-title">الفريق</h3>
+  <p class="muted" style="margin:0 0 10px">داخل باسم: <strong id="whoami"></strong></p>
+  <div id="teamAdmin" hidden>
+   <div class="formactions"><button onclick="teamLink('viewer')">نسخ رابط العرض (للشركا)</button><button class="secondary" onclick="teamLink('admin')">نسخ رابط المسؤول</button></div>
+   <p class="muted" style="font-size:12px">رابط العرض: اللي يفتحه يكتب اسمه ويدخل يشوف بس. رابط المسؤول للي هيعدّل، متبعتهوش للشركا.</p>
+   <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">تغيير الأكواد</summary>
+    <div class="formgrid" style="margin-top:10px"><div><label>كود مسؤول جديد</label><input id="codeAdminNew" autocomplete="off" style="direction:ltr"></div><div><label>كود عرض جديد</label><input id="codeViewerNew" autocomplete="off" style="direction:ltr"></div></div>
+    <div class="formactions"><button class="secondary" onclick="saveCodes()">حفظ الأكواد</button></div>
+    <p class="muted" style="font-size:12px">سيب الخانة فاضية لو مش عايز تغيّرها. اللي داخلين قبل كده بيفضلوا داخلين.</p>
+   </details>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 class="section-title">معاينة البيان</h3><textarea id="reportPreview" rows="10" readonly></textarea><div class="formactions"><button class="secondary" onclick="refreshReport()">تحديث المعاينة</button></div></div>
+</section>
+</main>
+</div>
+<div class="foot">VISO™ · STANDARDIZE · DIGITIZE · ANALYZE </div>
+</div>
+
+<!-- Cost modal -->
+<div class="modal" id="costModal"><div class="modalbox"><div class="modalhead"><h3 id="costModalTitle">إضافة بند تكلفة</h3><button class="ghost" onclick="closeModal('costModal')">إغلاق</button></div>
+<form id="costForm"><input type="hidden" id="costId"><div class="formgrid">
+ <div><label>اسم القطعة / البند *</label><input id="cName" required placeholder="مثال: Camera"></div>
+ <div><label>الفئة</label><select id="cCategory"><option>Optics</option><option>Camera / Imaging</option><option>Computing</option><option>Mechanical</option><option>Illumination</option><option>Electrical</option><option>Software / Development</option><option>Assembly</option><option>Testing / QC</option><option>Packaging</option><option>Logistics</option><option>Other</option></select></div>
+ <div><label>الكمية الإجمالية</label><input id="cQty" type="number" min="0" step="any" value="10"></div>
+ <div><label>سعر الوحدة (ج.م) — اتركه فارغًا لو غير معروف</label><input id="cPrice" type="number" min="0" step="0.01" placeholder="غير محدد"></div>
+ <div><label>المورد / المصدر</label><input id="cSupplier" placeholder="اسم المورد"></div>
+ <div><label>حالة السعر</label><select id="cStatus"><option>يحتاج تسعير</option><option>عرض سعر</option><option>مؤكد</option><option>تقديري</option><option>قرار مطلوب</option></select></div>
+ <div><label>تاريخ عرض السعر</label><input id="cDate" type="date"></div>
+ <div><label>مدة التوريد (أيام عمل، إن عُرفت)</label><input id="cLead" type="number" min="0" placeholder="غير معروف"></div>
+ <div class="full"><label>ملاحظات / مواصفات</label><textarea id="cNotes" rows="2" placeholder="الموديل، المواصفات، هل السعر شامل الضريبة؟"></textarea></div>
+ </div><div class="formactions"><button type="submit">حفظ البند</button><button type="button" class="secondary" onclick="closeModal('costModal')">إلغاء</button></div></form></div></div>
+
+<!-- Task modal -->
+<div class="modal" id="taskModal"><div class="modalbox"><div class="modalhead"><h3 id="taskModalTitle">إضافة مهمة تطوير</h3><button class="ghost" onclick="closeModal('taskModal')">إغلاق</button></div>
+<form id="taskForm"><input type="hidden" id="taskId"><div class="formgrid">
+ <div><label>اسم المهمة *</label><input id="tName" required></div><div><label>المكوّن</label><select id="tComponent"><option>Hardware / Optics</option><option>Camera / Illumination</option><option>Software</option><option>Model</option><option>Calibration / QC</option><option>Documentation</option><option>Production</option><option>Other</option></select></div>
+ <div><label>المسؤول</label><input id="tOwner" placeholder="اسم المسؤول"></div><div><label>الأولوية</label><select id="tPriority"><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select></div>
+ <div><label>تكلفة تطوير لمرة واحدة (ج.م)</label><input id="tCost" type="number" min="0" step="0.01" placeholder="غير محددة"></div><div><label>المدة (أيام عمل)</label><input id="tDuration" type="number" min="0" placeholder="غير محددة"></div>
+ <div class="full"><label>معيار القبول / النتيجة المطلوبة</label><textarea id="tAcceptance" rows="2" placeholder="إزاي نعرف إن المهمة خلصت بنجاح؟"></textarea></div>
+ <div class="full"><label>الحالة</label><select id="tStatus"><option>لم تبدأ</option><option>قيد التنفيذ</option><option>تحتاج مراجعة</option><option>متوقفة</option><option>مكتملة</option></select></div>
+ </div><div class="formactions"><button type="submit">حفظ المهمة</button><button type="button" class="secondary" onclick="closeModal('taskModal')">إلغاء</button></div></form></div></div>
+
+<!-- Phase modal -->
+<div class="modal" id="phaseModal"><div class="modalbox"><div class="modalhead"><h3>إضافة مرحلة زمنية</h3><button class="ghost" onclick="closeModal('phaseModal')">إغلاق</button></div>
+<form id="phaseForm"><div class="formgrid">
+ <div><label>اسم المرحلة *</label><input id="pName" required></div><div><label>المسؤول</label><input id="pOwner"></div>
+ <div><label>تاريخ البداية (اختياري)</label><input id="pStart" type="date"></div><div><label>المدة (أيام عمل)</label><input id="pDuration" type="number" min="0" placeholder="غير مؤكدة"></div>
+ <div><label>الحالة</label><select id="pStatus"><option>لم تبدأ</option><option>قيد التنفيذ</option><option>مكتملة</option><option>متوقفة</option></select></div><div><label>تعتمد على</label><input id="pDependency" placeholder="المرحلة السابقة"></div>
+ <div class="full"><label>المخرج المطلوب</label><textarea id="pOutput" rows="2"></textarea></div>
+ </div><div class="formactions"><button type="submit">حفظ المرحلة</button></div></form></div></div>
+
+<!-- Invoice modal -->
+<div class="modal" id="invoiceModal"><div class="modalbox"><div class="modalhead"><h3>إرفاق فاتورة / مستند</h3><button class="ghost" onclick="closeModal('invoiceModal')">إغلاق</button></div>
+<form id="invoiceForm"><div class="formgrid">
+ <div><label>اسم المورد *</label><input id="iSupplier" required></div><div><label>البند المرتبط</label><input id="iItem" placeholder="اسم القطعة أو المهمة"></div>
+ <div><label>رقم الفاتورة</label><input id="iNumber"></div><div><label>تاريخ الفاتورة</label><input id="iDate" type="date"></div>
+ <div><label>قيمة الفاتورة (ج.م)</label><input id="iAmount" type="number" min="0" step="0.01"></div>
+ <div><label>الصورة أو الملف</label><input id="iFile" type="file" accept="image/*,.pdf"></div>
+ <div class="full"><label>ملاحظات</label><textarea id="iNotes" rows="2"></textarea></div>
+ </div><div class="camera-note">على الهاتف، يمكن أن يتيح المتصفح التصوير مباشرة أو اختيار صورة موجودة. الصورة بتتصغّر تلقائيًا قبل الحفظ.</div>
+ <div class="formactions"><button type="submit">حفظ الفاتورة</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ---------- storage: Firebase (anonymous sign-in + team codes) ---------- */
+/* Paste the web app config from Firebase console > Project settings > Your apps. */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyC9lKI4jTsSEbuN2lxpUAbAcXxF1ouHOgw",authDomain:"viso-hup.firebaseapp.com",projectId:"viso-hup",storageBucket:"viso-hup.firebasestorage.app",messagingSenderId:"187649488965",appId:"1:187649488965:web:ce2ccdd65c600af4fb8b2c"};
+const COLS=['costs','tasks','phases','invoices'];
+let state={costs:[],tasks:[],phases:[],invoices:[]};
+let db=null,me=null,codes={admin:'',viewer:''},started=false;
+const isAdmin=()=>me&&me.role==='admin';
+
+function money(v){return v==null||v===''?'غير محدد':Number(v).toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200)}
+function setStatus(text,kind){document.getElementById('lastSaved').textContent=text;let d=document.getElementById('syncDot');d.className='dot'+(kind==='ok'?'':kind==='err'?' err':' off')}
+function sortState(){COLS.forEach(c=>state[c].sort((a,b)=>c==='invoices'?(b.order||0)-(a.order||0):(a.order||0)-(b.order||0)))}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function clean(o){let r={};Object.keys(o).forEach(k=>{if(k!=='id')r[k]=o[k]===undefined?null:o[k]});return r}
+function niceErr(e){return e&&e.code==='permission-denied'?'الكود غلط، أو مش مسموحلك بالحركة دي.':(e&&e.code==='unavailable'?'مفيش نت. اتصل وحاول تاني.':(e&&e.message)||'حصل خطأ')}
+/* Writes land in the local cache at once and upload when online, so the UI never waits on the server. */
+function bg(p){p.then(()=>setStatus('اتحفظ واترفع '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),'ok')).catch(e=>{setStatus('ما اترفعش على السيرفر','err');toast(niceErr(e))})}
+async function put(col,obj){
+ if(!isAdmin()){toast('ده عرض فقط.');return false}
+ if(obj.order==null)obj.order=Date.now();
+ let ix=state[col].findIndex(x=>x.id===obj.id);if(ix>=0)state[col][ix]=obj;else state[col].push(obj);
+ sortState();render();
+ setStatus(navigator.onLine?'بيترفع…':'اتحفظ على الجهاز، وهيترفع لما النت يرجع','warn');
+ bg(db.doc(col+'/'+obj.id).set(clean(obj)));return true;
+}
+async function removeDoc(col,idv){
+ if(!isAdmin()){toast('ده عرض فقط.');return}
+ state[col]=state[col].filter(x=>x.id!==idv);render();
+ bg(db.doc(col+'/'+idv).delete());
+}
+
+/* ---------- team gate ---------- */
+function gate(which){$('gate').hidden=!which;$('gWait').hidden=which!=='wait';$('gJoin').hidden=which!=='join'}
+function $(i){return document.getElementById(i)}
+function readJoinHash(){const m=location.hash.match(/^#join=([^&]+)$/);if(m){history.replaceState(null,'',location.pathname);try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return ''}
+const pendingCode=readJoinHash();
+function applyRole(){
+ document.body.classList.toggle('ro',!isAdmin());
+ $('whoami').textContent=me.name+(isAdmin()?' (مسؤول)':' (عرض فقط)');
+ $('teamAdmin').hidden=!isAdmin();
+ if(!isAdmin())document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+}
+function enter(){lsSet('vh_member',{uid:firebase.auth().currentUser.uid,name:me.name,role:me.role});gate(null);applyRole();startSync();if(isAdmin())loadCodes()}
+async function loadCodes(){try{const d=await db.doc('private/codes').get();if(d.exists)codes=Object.assign(codes,d.data())}catch(e){}}
+/* A link code may be the viewer code or the admin code; try viewer first. */
+async function doJoin(){
+ const name=$('jName').value.trim(),code=$('jCode').value.trim();$('jErr').textContent='';
+ if(!name){$('jErr').textContent='اكتب اسمك';return}if(!code){$('jErr').textContent='اكتب الكود';return}
+ $('jGo').disabled=true;const uid=firebase.auth().currentUser.uid;
+ try{
+  for(const role of ['viewer','admin']){
+   try{await db.doc('members/'+uid).set({name,code,role,at:Date.now()});me={name,role};enter();return}
+   catch(e){if(!(e&&e.code==='permission-denied'))throw e}
+  }
+  $('jErr').textContent='الكود غلط. اتأكد منه من صاحب المشروع.';
+ }catch(e){$('jErr').textContent=niceErr(e)}finally{$('jGo').disabled=false}
+}
+async function doCreate(){
+ const name=$('jName').value.trim(),a=$('jAdmin').value.trim(),v=$('jViewer').value.trim();$('jErr').textContent='';
+ if(!name){$('jErr').textContent='اكتب اسمك الأول';return}
+ if(!/^\S{8,}$/.test(a)||!/^\S{8,}$/.test(v)){$('jErr').textContent='كل كود لازم يكون 8 حروف أو أرقام على الأقل';return}
+ if(a===v){$('jErr').textContent='كود المسؤول لازم يختلف عن كود العرض';return}
+ try{const uid=firebase.auth().currentUser.uid,b=db.batch();b.set(db.doc('private/codes'),{admin:a,viewer:v});b.set(db.doc('members/'+uid),{name,code:a,role:'admin',at:Date.now()});await b.commit();codes={admin:a,viewer:v};me={name,role:'admin'};enter();toast('اتعملت الأكواد. ابعت رابط العرض للشركا من «التقارير والمشاركة».')}
+ catch(e){$('jErr').textContent=e&&e.code==='permission-denied'?'الأكواد اتعملت قبل كده. اكتب كودك فوق.':niceErr(e)}
+}
+function teamLink(kind){
+ const c=codes[kind];if(!c){toast('لسه بيحمّل الأكواد، جرّب كمان ثانية');loadCodes();return}
+ const link=location.origin+location.pathname+'#join='+encodeURIComponent(c);
+ const done=()=>toast(kind==='viewer'?'اتنسخ رابط العرض. ابعته للشركا.':'اتنسخ رابط المسؤول. ده للي هيعدّل بس.');
+ if(navigator.clipboard)navigator.clipboard.writeText(link).then(done,()=>prompt('انسخ الرابط ده:',link));else prompt('انسخ الرابط ده:',link);
+}
+async function saveCodes(){
+ const a=$('codeAdminNew').value.trim(),v=$('codeViewerNew').value.trim();
+ const next=Object.assign({},codes);if(a)next.admin=a;if(v)next.viewer=v;
+ if((a&&!/^\S{8,}$/.test(a))||(v&&!/^\S{8,}$/.test(v))){toast('الكود لازم 8 على الأقل');return}
+ if(next.admin===next.viewer){toast('الكودين لازم يختلفوا');return}
+ try{await db.doc('private/codes').set(next);codes=next;$('codeAdminNew').value='';$('codeViewerNew').value='';toast('اتغيرت الأكواد. اللي داخلين قبل كده بيفضلوا داخلين.')}catch(e){toast(niceErr(e))}
+}
+function startSync(){
+ if(started)return;started=true;let live=0;
+ const timer=setTimeout(()=>{if(live<COLS.length)setStatus(navigator.onLine?'لسه بيحمّل…':'مفيش نت. اللي ظاهر آخر نسخة على الجهاز.','warn')},8000);
+ COLS.forEach(c=>db.collection(c).onSnapshot({includeMetadataChanges:true},snap=>{
+  state[c]=snap.docs.map(d=>({...d.data(),id:d.id}));sortState();render();
+  if(!snap.metadata.fromCache){live++;if(live>=COLS.length){clearTimeout(timer);if(!snap.metadata.hasPendingWrites)setStatus('متزامن مع الفريق','ok')}}
+ },err=>{clearTimeout(timer);if(err&&err.code==='permission-denied'){try{localStorage.removeItem('vh_member')}catch(e){}setStatus('الجهاز ده مش متسجّل في الفريق. افتح الرابط تاني.','err')}else setStatus('تعذر تحميل البيانات','err')}));
+}
+function boot(){
+ render();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(!window.firebase){setStatus('مكتبات Firebase ما اتحملتش. اتأكد من النت وافتح تاني.','err');return}
+ firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+ const saved=lsGet('vh_member');gate(saved?null:'wait');
+ if(saved){me={name:saved.name,role:saved.role};applyRole()}
+ if(pendingCode)$('jCode').value=pendingCode;
+ firebase.auth().onAuthStateChanged(async u=>{
+  if(!u){try{await firebase.auth().signInAnonymously()}catch(e){gate('join');$('jErr').textContent='ما قدرتش أفتح: '+niceErr(e)}return}
+  if(saved&&saved.uid===u.uid){enter();return}
+  try{const m=await db.doc('members/'+u.uid).get();if(m.exists){me={name:m.data().name,role:m.data().role};enter();return}}catch(e){}
+  gate('join');
+ });
+ window.addEventListener('online',()=>setStatus('النت رجع، بيزامن…','warn'));
+ window.addEventListener('offline',()=>setStatus('مفيش نت. التعديلات بتتحفظ على الجهاز.','warn'));
+}
+
+/* ---------- navigation and modals ---------- */
+function navigate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='reports')refreshReport();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function today(){return new Date().toISOString().slice(0,10)}
+function openCostModal(item=null){document.getElementById('costForm').reset();costId.value=item?.id||'';costModalTitle.textContent=item?'تعديل بند تكلفة':'إضافة بند تكلفة';if(item){cName.value=item.name;cCategory.value=item.category;cQty.value=item.qty;cPrice.value=item.price??'';cSupplier.value=item.supplier||'';cStatus.value=item.status||'يحتاج تسعير';cDate.value=item.date||'';cLead.value=item.lead??'';cNotes.value=item.notes||''}else{cQty.value=10;cDate.value=today()}document.getElementById('costModal').classList.add('open')}
+function openTaskModal(item=null){document.getElementById('taskForm').reset();taskId.value=item?.id||'';taskModalTitle.textContent=item?'تعديل مهمة':'إضافة مهمة تطوير';if(item){tName.value=item.name;tComponent.value=item.component;tOwner.value=item.owner||'';tPriority.value=item.priority||'متوسطة';tCost.value=item.cost??'';tDuration.value=item.duration??'';tAcceptance.value=item.acceptance||'';tStatus.value=item.status||'لم تبدأ'}document.getElementById('taskModal').classList.add('open')}
+function openPhaseModal(){document.getElementById('phaseForm').reset();pStart.value=today();document.getElementById('phaseModal').classList.add('open')}
+function openInvoiceModal(){document.getElementById('invoiceForm').reset();iDate.value=today();document.getElementById('invoiceModal').classList.add('open')}
+function num(v){return v===''?null:Number(v)}
+
+document.getElementById('costForm').addEventListener('submit',e=>{e.preventDefault();let old=state.costs.find(x=>x.id===costId.value);let obj={id:costId.value||id(),order:old?.order,name:cName.value.trim(),category:cCategory.value,qty:Number(cQty.value||0),price:num(cPrice.value),supplier:cSupplier.value.trim(),status:cStatus.value,date:cDate.value,lead:num(cLead.value),notes:cNotes.value.trim()};closeModal('costModal');put('costs',obj).then(ok=>ok&&toast('اتحفظ بند التكلفة'))});
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let old=state.tasks.find(x=>x.id===taskId.value);let obj={id:taskId.value||id(),order:old?.order,name:tName.value.trim(),component:tComponent.value,owner:tOwner.value.trim(),priority:tPriority.value,cost:num(tCost.value),duration:num(tDuration.value),acceptance:tAcceptance.value.trim(),status:tStatus.value};closeModal('taskModal');put('tasks',obj).then(ok=>ok&&toast('اتحفظت المهمة'))});
+document.getElementById('phaseForm').addEventListener('submit',e=>{e.preventDefault();let obj={id:id(),name:pName.value.trim(),owner:pOwner.value.trim(),start:pStart.value,duration:num(pDuration.value),status:pStatus.value,dependency:pDependency.value.trim(),output:pOutput.value.trim()};closeModal('phaseModal');put('phases',obj).then(ok=>ok&&toast('اتضافت المرحلة'))});
+document.getElementById('invoiceForm').addEventListener('submit',async e=>{e.preventDefault();const f=iFile.files[0];let dataUrl='';
+ if(f&&f.type.startsWith('image/')){try{dataUrl=await shrinkImage(f)}catch(err){toast('الصورة ماتقرتش. جرّب صورة تانية.');return}}
+ let obj={id:id(),supplier:iSupplier.value.trim(),item:iItem.value.trim(),number:iNumber.value.trim(),date:iDate.value,amount:num(iAmount.value),notes:iNotes.value.trim(),filename:f?.name||'',mime:f?.type||'',dataUrl};
+ closeModal('invoiceModal');put('invoices',obj).then(ok=>ok&&toast(f&&!dataUrl?'اتحفظت بيانات الفاتورة (الملف نفسه مش متخزن)':'اتحفظت الفاتورة'))});
+
+/* Shrinks a photo so it fits in one stored record (about 170 KB of text). */
+function shrinkImage(file){return new Promise((res,rej)=>{let r=new FileReader();r.onerror=rej;r.onload=()=>{let img=new Image();img.onerror=rej;img.onload=()=>{
+ let side=1400,q=0.72,out='';
+ for(let i=0;i<7;i++){let s=Math.min(1,side/Math.max(img.width,img.height));let c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<170000)break;side=Math.round(side*0.8);q=Math.max(0.5,q-0.06)}
+ if(out.length>=230000)rej(new Error('too large'));else res(out)};img.src=r.result};r.readAsDataURL(file)})}
+
+/* Two-tap delete: the first tap arms the button, the second one deletes. */
+function armDelete(btn,fn){if(btn.dataset.armed){fn();return}btn.dataset.armed='1';let t=btn.textContent;btn.textContent='تأكيد الحذف؟';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=t}},3000)}
+function editCost(idv){openCostModal(state.costs.find(x=>x.id===idv))}
+function editTask(idv){openTaskModal(state.tasks.find(x=>x.id===idv))}
+function setTaskStatus(idv,status){let x=state.tasks.find(x=>x.id===idv);if(x)put('tasks',{...x,status})}
+function setPhaseStatus(idv,status){let x=state.phases.find(x=>x.id===idv);if(x)put('phases',{...x,status})}
+
+/* ---------- render ---------- */
+function render(){renderCosts();renderTasks();renderPhases();renderInvoices();renderDashboard();refreshReport()}
+function lineTotal(x){return x.price==null?0:x.price*Number(x.qty||0)}
+function renderCosts(){
+ let total=state.costs.reduce((s,x)=>s+lineTotal(x),0);
+ costCount.textContent=state.costs.length;costTotal.textContent=money(total);confirmedCount.textContent=state.costs.filter(x=>x.status==='مؤكد').length;pendingCount.textContent=state.costs.filter(x=>x.price==null||x.status==='يحتاج تسعير').length;
+ costTable.innerHTML=state.costs.map(x=>`<tr><td><strong>${escapeHtml(x.name)}</strong>${x.notes?`<div style="font-size:11px;color:#c8d9e8;margin-top:2px">${escapeHtml(x.notes)}</div>`:''}<div class="muted">${x.supplier?'المورد: '+escapeHtml(x.supplier):''}</div></td><td>${escapeHtml(x.category)}</td><td>${Number(x.qty||0)}</td><td>${money(x.price)}</td><td>${x.price==null?'—':money(lineTotal(x))}</td><td><span class="pill ${x.status==='مؤكد'?'ok':x.status==='يحتاج تسعير'?'warn':''}">${escapeHtml(x.status)}</span></td><td>${state.invoices.some(i=>i.item===x.name)?'📎':'—'}</td><td><div class="actions"><button class="mini secondary eo" onclick="editCost('${x.id}')">تعديل</button><button class="mini danger eo" onclick="armDelete(this,()=>removeDoc('costs','${x.id}'))">حذف</button></div></td></tr>`).join('');
+ costEmpty.hidden=state.costs.length>0;
+}
+function renderTasks(){
+ let done=state.tasks.filter(x=>x.status==='مكتملة').length;let pct=state.tasks.length?Math.round(done/state.tasks.length*100):0;
+ devProgress.style.width=pct+'%';devProgressPill.textContent=pct+'% مكتمل';
+ taskList.innerHTML=state.tasks.map(x=>`<div class="checkrow"><input type="checkbox" id="chk_${x.id}" aria-label="مكتملة" ${x.status==='مكتملة'?'checked':''} onchange="setTaskStatus('${x.id}',this.checked?'مكتملة':'قيد التنفيذ')"><div class="txt"><div class="row between" style="flex-wrap:wrap"><strong>${escapeHtml(x.name)}</strong><span class="pill ${x.priority==='عالية'?'red':x.priority==='متوسطة'?'warn':''}">${escapeHtml(x.priority||'')}</span></div><small>${escapeHtml(x.component)} · المسؤول: ${escapeHtml(x.owner||'غير محدد')} · الحالة: ${escapeHtml(x.status)}</small>${x.acceptance?`<small>معيار القبول: ${escapeHtml(x.acceptance)}</small>`:''}<small>تكلفة التطوير: ${money(x.cost)} · المدة: ${x.duration==null?'غير محددة':x.duration+' يوم عمل'}</small><div class="actions" style="margin-top:6px"><button class="mini secondary eo" onclick="editTask('${x.id}')">تعديل</button><button class="mini danger eo" onclick="armDelete(this,()=>removeDoc('tasks','${x.id}'))">حذف</button></div></div></div>`).join('')||'<div class="empty">لسه مفيش مهام. دوس «إضافة مهمة» علشان تبدأ.</div>';
+ statTasks.textContent=pct+'%';taskSub.textContent=done+' من '+state.tasks.length+' مهام';
+}
+function renderPhases(){
+ phaseList.innerHTML=state.phases.map((x,i)=>`<div class="phase"><div class="phase-num">${i+1}</div><div><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.output||'لا يوجد مخرج محدد بعد')}</p><p style="margin-top:5px">المسؤول: ${escapeHtml(x.owner||'غير محدد')} · البداية: ${escapeHtml(x.start||'غير محددة')} · المدة: ${x.duration==null?'غير محددة':x.duration+' يوم عمل'} · يعتمد على: ${escapeHtml(x.dependency||'—')}</p><div class="actions" style="margin-top:8px"><button class="mini secondary eo" onclick="setPhaseStatus('${x.id}','قيد التنفيذ')">قيد التنفيذ</button><button class="mini secondary eo" onclick="setPhaseStatus('${x.id}','مكتملة')">مكتملة</button><button class="mini danger eo" onclick="armDelete(this,()=>removeDoc('phases','${x.id}'))">حذف</button></div></div><span class="pill ${x.status==='مكتملة'?'ok':x.status==='متوقفة'?'red':'warn'}">${escapeHtml(x.status)}</span></div>`).join('')||'<div class="empty">لسه مفيش مراحل. دوس «إضافة مرحلة».</div>';
+}
+function renderInvoices(){
+ statInvoices.textContent=state.invoices.length;
+ invoiceList.innerHTML=state.invoices.map(x=>`<div class="attachment">${x.dataUrl?`<img src="${escapeHtml(x.dataUrl)}" alt="صورة الفاتورة">`:`<div style="height:105px;display:grid;place-items:center;font-size:30px;background:#14263d;border-radius:8px">${x.filename?'📄':'▧'}</div>`}<div class="filename"><strong>${escapeHtml(x.supplier)}</strong><br>${escapeHtml(x.item||'بدون بند')}<br>${escapeHtml(x.date||'بدون تاريخ')}<br>${x.amount==null?'القيمة غير محددة':money(x.amount)}<br><small>${escapeHtml(x.filename||'بدون ملف')}</small></div><div class="actions"><button class="mini secondary" onclick="downloadInvoice('${x.id}')">تنزيل</button><button class="mini danger eo" onclick="armDelete(this,()=>removeDoc('invoices','${x.id}'))">حذف</button></div></div>`).join('');
+ invoiceEmpty.hidden=state.invoices.length>0;
+}
+function renderDashboard(){
+ statCost.textContent=money(state.costs.reduce((s,x)=>s+lineTotal(x),0));
+ let cats={};state.costs.forEach(x=>{cats[x.category]=(cats[x.category]||0)+lineTotal(x)});
+ let max=Math.max(1,...Object.values(cats));
+ costBreakdown.innerHTML=Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:12px 0"><div class="row between"><span>${escapeHtml(k)}</span><strong>${money(v)}</strong></div><div class="progress"><i style="width:${v/max*100}%"></i></div></div>`).join(''):'<div class="empty">أضف أسعارًا لتظهر المقارنة.</div>';
+ let open=state.tasks.filter(x=>x.status!=='مكتملة').slice(0,4);
+ nextTasks.innerHTML=open.length?open.map(x=>`<div class="checkrow"><div class="txt"><strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.component)} · ${escapeHtml(x.status)}</small></div><span class="pill ${x.priority==='عالية'?'red':'warn'}">${escapeHtml(x.priority)}</span></div>`).join(''):`<div class="empty">${state.tasks.length?'كل المهام مكتملة.':'لسه مفيش مهام.'}</div>`;
+ dashboardTimeline.innerHTML=state.phases.slice(0,5).map((x,i)=>`<div class="phase"><div class="phase-num">${i+1}</div><div><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.output||'')}</p></div><span class="pill ${x.status==='مكتملة'?'ok':'warn'}">${x.duration==null?'المدة TBD':x.duration+' يوم'}</span></div>`).join('')||'<div class="empty">لسه مفيش مراحل.</div>';
+}
+
+/* ---------- reports ---------- */
+function reportText(){
+ let name=waName.value.trim(),type=waType.value||'summary';
+ let total=state.costs.reduce((s,x)=>s+lineTotal(x),0),lines=[];
+ lines.push('VISO SMART HEMOGRAM | بيان متابعة المشروع');
+ if(name)lines.push('إلى: '+name);
+ lines.push('عدد الوحدات المستهدف: 10');
+ if(type==='summary'){
+  lines.push('بنود التكلفة المسجلة: '+state.costs.length);
+  lines.push('إجمالي البنود المسعّرة: '+money(total));
+  lines.push('مهام التطوير المكتملة: '+state.tasks.filter(x=>x.status==='مكتملة').length+'/'+state.tasks.length);
+  lines.push('الفواتير والمرفقات: '+state.invoices.length);
+  lines.push('الجدول الزمني: المدد غير مؤكدة حتى اعتماد عروض الأسعار وتقديرات المسؤولين.');
+ }else if(type==='costs'){
+  lines.push('بيان التكاليف المسجلة:');
+  state.costs.forEach((x,i)=>lines.push(`${i+1}. ${x.name} | كمية: ${x.qty} | سعر الوحدة: ${money(x.price)} | الإجمالي: ${x.price==null?'غير محسوب':money(lineTotal(x))} | الحالة: ${x.status}`));
+  lines.push('إجمالي البنود المسعّرة فقط: '+money(total));
+ }else{
+  lines.push('مهام التطوير:');
+  state.tasks.forEach((x,i)=>lines.push(`${i+1}. ${x.name} | ${x.component} | الحالة: ${x.status} | المسؤول: ${x.owner||'غير محدد'} | التكلفة: ${money(x.cost)} | المدة: ${x.duration==null?'غير محددة':x.duration+' يوم عمل'}`));
+ }
+ lines.push('ملاحظة: هذا بيان متابعة أولي، وليس ميزانية نهائية معتمدة.');
+ lines.push('VISO™ · STANDARDIZE · DIGITIZE · ANALYZE');
+ return lines.join('\n');
+}
+function refreshReport(){let t=reportText();reportPreview.value=t;let phone=waPhone.value.replace(/[^\d]/g,'');waLink.href='https://wa.me/'+phone+'?text='+encodeURIComponent(t)}
+['waName','waPhone','waType'].forEach(k=>document.getElementById(k).addEventListener('input',refreshReport));
+function copyReport(){let t=reportText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('اتنسخ البيان')).catch(()=>{reportPreview.focus();reportPreview.select();toast('النص متحدد. انسخه من القايمة.')})}
+
+/* ---------- files ---------- */
+function saveFile(filename,data){
+ try{const blob=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('اتنزّل الملف')}catch(e){toast('التنزيل ماتمش')}
+}
+function exportCostsCSV(){let rows=[['Item','Category','Quantity','Unit Price EGP','Total EGP','Status','Supplier','Quote Date','Lead Time Days','Notes']];state.costs.forEach(x=>rows.push([x.name,x.category,x.qty,x.price??'',x.price==null?'':lineTotal(x),x.status,x.supplier,x.date,x.lead??'',x.notes]));saveFile('VISO_costs.csv','﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'))}
+function exportBackup(){saveFile('VISO_HUB_backup_'+today()+'.json',JSON.stringify(state,null,2))}
+function downloadInvoice(idv){let x=state.invoices.find(x=>x.id===idv);if(!x)return;if(!x.dataUrl){toast('بيانات الفاتورة محفوظة، لكن الملف نفسه مش متخزن.');return}
+ let b=atob(x.dataUrl.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);saveFile('invoice_'+(x.supplier||'viso').replace(/[^\w؀-ۿ]+/g,'_')+'_'+(x.date||today())+'.jpg',new Blob([u],{type:'image/jpeg'}))}
+function importBackup(event){let f=event.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{event.target.value='';let obj;try{obj=JSON.parse(r.result);if(!COLS.some(c=>Array.isArray(obj[c])))throw 0}catch(e){toast('ملف النسخة مش صالح');return}
+ let n=0;for(const c of COLS)for(const x of (obj[c]||[])){if(!x||typeof x!=='object')continue;if(x.dataUrl&&x.dataUrl.length>230000)x.dataUrl='';let ok=await put(c,{...x,id:x.id||id(),order:x.order??Date.now()+n});if(!ok)return;n++}
+ toast('اتضاف '+n+' عنصر من النسخة (القديم ماتمسحش)')};r.readAsText(f)}
+
+document.getElementById('jGo').onclick=doJoin;document.getElementById('jCreate').onclick=doCreate;document.getElementById('jCode').addEventListener('keydown',e=>{if(e.key==='Enter')doJoin()});
+boot();
+</script>
+</body>
+</html>
